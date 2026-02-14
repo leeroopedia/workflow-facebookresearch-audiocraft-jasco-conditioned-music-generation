@@ -1,0 +1,22 @@
+[
+    {
+        "name": "jazz_piano",
+        "description": "Smooth jazz with piano and light drums, relaxing atmosphere",
+        "chords": [["C:maj7", 0.0], ["D:min7", 2.5], ["G:7", 5.0], ["C:maj7", 7.5]]
+    },
+    {
+        "name": "rock_guitar",
+        "description": "Energetic rock with distorted electric guitars and heavy drums",
+        "chord_preset": "rock_I_IV_V"
+    },
+    {
+        "name": "classical_strings",
+        "description": "Classical orchestral piece with strings and woodwinds",
+        "chord_preset": "classical_I_vi_IV_V"
+    },
+    {
+        "name": "pop_upbeat",
+        "description": "Upbeat pop song with synth pads and acoustic guitar",
+        "chord_preset": "pop_I_V_vi_IV"
+    }
+]

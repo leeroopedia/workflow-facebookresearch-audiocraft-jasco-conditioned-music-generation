@@ -1,0 +1,40 @@
+# JASCO Conditioned Music Generation - Default Configuration
+# See: https://arxiv.org/abs/2406.10970
+
+# Model selection
+model:
+  # Available: facebook/jasco-chords-drums-400M, facebook/jasco-chords-drums-1B,
+  #            facebook/jasco-chords-drums-melody-400M, facebook/jasco-chords-drums-melody-1B
+  name: "facebook/jasco-chords-drums-400M"
+  device: null  # Auto-detect (cuda if available, else cpu)
+  chords_mapping_path: "assets/chord_to_index_mapping.pkl"
+
+# Generation parameters
+generation:
+  # Classifier-free guidance coefficients
+  cfg_coef_all: 5.0       # Multi-source CFG for all conditions (higher = stronger conditioning)
+  cfg_coef_txt: 0.0       # Text-only CFG (0.0 when using symbolic conditioning)
+
+  # Sampling parameters
+  use_sampling: true
+  top_k: 250
+  top_p: 0.0
+  temperature: 1.0
+
+  # Duration (fixed at 10s for current pretrained models)
+  duration: 10.0
+
+  # ODE solver settings
+  euler: false             # Use Euler (fast) vs dopri5 adaptive solver (higher quality)
+  euler_steps: 10          # Steps for Euler integration
+  ode_rtol: 1.0e-4         # ODE solver relative tolerance
+  ode_atol: 1.0e-4         # ODE solver absolute tolerance
+
+# Output settings
+output:
+  directory: "output"
+  format: "wav"            # wav, mp3, ogg, flac
+  normalize: true
+  strategy: "loudness"     # peak, rms, clip, loudness
+  loudness_headroom_db: 14.0
+  sample_rate: 32000
